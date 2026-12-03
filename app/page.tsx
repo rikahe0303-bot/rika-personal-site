@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import PersonalSite from "./components/personal-site";
+import CollageHome from "./components/collage-home";
 
 export const metadata: Metadata = {
-  title: "何丽江 · IP 操盘手与情感陪伴师",
+  title: "Rika 何丽江 · 把生活拼成喜欢的样子",
   description: "我是何丽江，也可以叫我水水。了解我的技能：IP 操盘与情感陪伴。认真表达，也认真倾听。",
-  openGraph: { title: "何丽江 · IP 操盘手与情感陪伴师", description: "我是水水，来自云南，生活在西安。欢迎认识我的技能，也走进我的日常。" },
+  openGraph: { title: "Rika 何丽江 · 把生活拼成喜欢的样子", description: "我是水水，来自云南，生活在西安。认真表达，也认真倾听。" },
 };
 
 export default function Home() {
-  return <PersonalSite page="skills" />;
+  return <CollageHome />;
 }
