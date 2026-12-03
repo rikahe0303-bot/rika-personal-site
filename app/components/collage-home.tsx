@@ -1,17 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Camera, Check, ChevronLeft, ChevronRight, Copy, Disc3, HeartHandshake, Menu, Radio, X } from "lucide-react";
 import s from "./collage-home.module.css";
 
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${path}`;
 const photos = [
-  { image: "image3.jpeg", title: "把日落，留在心里。", caption: "山顶的风，和刚刚好的晚霞。", label: "THE LAST LIGHT" },
-  { image: "image6.jpeg", title: "在别人的色彩里，停留。", caption: "去看展，给好奇心留一点空间。", label: "A QUIET AFTERNOON" },
-  { image: "image2.jpeg", title: "把自己，还给山野。", caption: "吹吹风，走走路。在大自然里，找回自己的节奏。", label: "SOMEWHERE OUTSIDE" },
-  { image: "image10.jpeg", title: "小小的事，也值得投入。", caption: "沉浸在拼豆的时间里，收藏小快乐。", label: "LITTLE JOYS" },
-  { image: "image11.jpeg", title: "和胖虎，一起慢慢走。", caption: "这是胖虎，我的干儿子，也是日常的小快乐。", label: "GOOD COMPANY" },
-  { image: "image9.jpeg", title: "出发，就有新的相遇。", caption: "走进山野，总会碰见计划之外的可爱。", label: "OUTSIDE & ALIVE" },
+  { image: "cutouts/cafe-original.jpeg", cutout: "cutouts/cafe-color.webp", title: "自在一点 就很好", caption: "白衬衫和一个小小的眨眼，都是生活里的我。", label: "A LITTLE HELLO" },
+  { image: "image2.jpeg", cutout: "mountain-svg", title: "把自己 还给山野", caption: "吹吹风，走走路。在大自然里，找回自己的节奏。", label: "SOMEWHERE OUTSIDE" },
+  { image: "cutouts/forest-original.jpeg", cutout: "cutouts/forest-color.webp", title: "出发吧 保持好奇", caption: "走进林间，给自己一点自在又热闹的时间。", label: "WILD AT HEART" },
+  { image: "image11.jpeg", cutout: "cutouts/panghu-color.webp", title: "和胖虎 一起慢慢走", caption: "这是胖虎，我的干儿子，也是日常的小快乐。", label: "GOOD COMPANY" },
+  { image: "image10.jpeg", cutout: "cutouts/beads-color.webp", title: "小小的事 也值得投入", caption: "沉浸在拼豆的时间里，收藏小快乐。", label: "LITTLE JOYS" },
 ];
 const sections = [ ["home", "首页"], ["about", "关于我"], ["moments", "日常放映"], ["contact", "联系我"] ];
 
@@ -29,6 +28,13 @@ function reactToPointer(event: PointerEvent<HTMLElement>) {
 function resetPointer(event: PointerEvent<HTMLElement>) {
   event.currentTarget.style.setProperty("--rx", "0deg");
   event.currentTarget.style.setProperty("--ry", "0deg");
+}
+
+function MountainCutout({clipId}:{clipId:string}) {
+  return <svg viewBox="390 590 445 850" role="img" aria-label="何丽江在山野间的剪纸照片">
+                <defs><clipPath id={clipId}><path d="M575 661 L575 644 591 628 613 619 635 622 652 633 660 657 659 684 673 714 692 743 685 766 693 794 693 842 705 856 739 868 769 866 784 870 799 884 792 896 771 900 737 895 712 890 687 881 673 870 674 905 691 941 700 989 696 1045 681 1086 674 1135 660 1184 645 1251 635 1316 644 1366 649 1396 641 1425 613 1437 587 1432 583 1414 586 1376 596 1320 596 1269 607 1190 618 1115 619 1080 601 1100 592 1124 580 1158 565 1173 545 1170 537 1153 541 1134 531 1123 499 1118 474 1103 461 1081 463 1061 482 1037 505 1014 519 978 529 947 540 921 550 905 540 876 532 842 520 817 511 831 503 853 489 867 471 875 454 882 443 875 442 863 456 852 475 847 485 818 494 787 502 755 514 727 531 719 547 723 554 699 Z"/></clipPath></defs>
+                <image href={asset("/photos/image2.jpeg")} width="1080" height="1440" clipPath={`url(#${clipId})`}/>
+              </svg>;
 }
 
 export default function CollageHome() {
@@ -104,16 +110,13 @@ export default function CollageHome() {
           <div className={s.heroCollage}>
             <div className={s.newsprint} aria-hidden="true"><strong>THE EVERYDAY</strong><span>KEEP YOUR CURIOSITY</span><div>{[0,1,2].map(i=><p key={i}>生活有很多种打开方式 出走或停留 都有喜欢的风景 走进山野 感受日常 在自己的节奏里 一边生活 一边成为自己</p>)}</div></div>
             <div className={s.redCircle} aria-hidden="true"/>
-            <figure className={s.smallSnapshot}><img src={asset("/photos/image3.jpeg")} alt="山顶暮色与日落" width="1080" height="1440" loading="eager"/><figcaption>把日落 留在心里</figcaption><span className={s.tape} aria-hidden="true"/></figure>
+            <figure className={s.smallSnapshot}><img src={asset("/photos/cutouts/forest-original.jpeg")} alt="何丽江在林间穿着粉色雨靴" width="1440" height="1080" loading="eager"/><figcaption>去山野 吹吹风</figcaption><span className={s.tape} aria-hidden="true"/></figure>
             <div className={s.portraitCutout}>
-              <svg viewBox="390 590 445 850" role="img" aria-label="何丽江在山野间的剪纸照片">
-                <defs><clipPath id="rika-paper-cut"><path d="M575 661 L575 644 591 628 613 619 635 622 652 633 660 657 659 684 673 714 692 743 685 766 693 794 693 842 705 856 739 868 769 866 784 870 799 884 792 896 771 900 737 895 712 890 687 881 673 870 674 905 691 941 700 989 696 1045 681 1086 674 1135 660 1184 645 1251 635 1316 644 1366 649 1396 641 1425 613 1437 587 1432 583 1414 586 1376 596 1320 596 1269 607 1190 618 1115 619 1080 601 1100 592 1124 580 1158 565 1173 545 1170 537 1153 541 1134 531 1123 499 1118 474 1103 461 1081 463 1061 482 1037 505 1014 519 978 529 947 540 921 550 905 540 876 532 842 520 817 511 831 503 853 489 867 471 875 454 882 443 875 442 863 456 852 475 847 485 818 494 787 502 755 514 727 531 719 547 723 554 699 Z"/></clipPath></defs>
-                <image href={asset("/photos/image2.jpeg")} width="1080" height="1440" clipPath="url(#rika-paper-cut)"/>
-              </svg>
+              <img src={asset("/photos/cutouts/cafe-color.webp")} alt="何丽江白衬衫眨眼的彩色人物抠图" width="1381" height="1139" fetchPriority="high"/>
             </div>
             <span className={s.blueNote}>保持好奇<br/><b>STAY CURIOUS</b></span>
             <span className={s.handDrawn} aria-hidden="true">✴</span>
-            <span className={s.photoTag}>去山野里 也去生活里</span>
+            <span className={s.photoTag}>认真生活 自在做自己</span>
           </div>
         </div>
         <div className={s.heroBottom}><span>一些真实的我 一些值得留下的瞬间</span><a href="#about">往下翻翻 <span aria-hidden="true">⌄</span></a></div>
@@ -135,7 +138,7 @@ export default function CollageHome() {
       <section id="moments" className={`${s.section} ${s.moments}`} aria-labelledby="moments-title">
         <div className={s.sectionHead}><span>COLLECT MOMENTS, NOT THINGS</span><span>日常放映</span></div>
         <div className={s.galleryHeading}><div><span className={s.eyebrow}>LIFE ON REPEAT</span><h2 id="moments-title">生活的小小切片<em>。</em></h2></div><p>出走或停留 都有喜欢的风景<br/>按下快门 把快乐留下来</p></div>
-        <div className={s.photoGrid}>{photos.map((photo,index)=><button className={s.photoCard} key={photo.image} onClick={event=>{setActive(index);openPhoto(event.currentTarget);}} aria-label={`放大照片：${photo.title}`}><div className={s.photoImage}><img src={asset(`/photos/${photo.image}`)} alt={photo.caption} width="1080" height="1440" loading="lazy"/><span>点击翻看</span></div><div className={s.photoCaption}><span>{photo.label}</span><h3>{photo.title}</h3></div></button>)}</div>
+        <div className={s.photoGrid}>{photos.map((photo,index)=><button className={s.photoCard} key={photo.image} onClick={event=>{setActive(index);openPhoto(event.currentTarget);}} aria-label={`放大照片：${photo.title}`}><div className={s.photoImage}>{photo.cutout === "mountain-svg" ? <MountainCutout clipId="rika-gallery-mountain"/> : <img src={asset(`/photos/${photo.cutout}`)} alt={photo.caption} width="1000" height="1200" loading="lazy"/>}<span>查看原照片</span></div><div className={s.photoCaption}><span>{photo.label}</span><h3>{photo.title}</h3></div></button>)}</div>
         <a className={s.outlineLink} href={asset("/about/#journal")}>翻开全部生活相册</a>
       </section>
 
@@ -146,6 +149,6 @@ export default function CollageHome() {
 
     <footer className={s.footer}><a href="#home" className={s.footerBrand}>RIKA<span>.</span></a><span>© {new Date().getFullYear()} 何丽江 · 一边生活 一边成为自己</span><a href="#home">回到顶部</a></footer>
 
-    <dialog ref={dialog} className={s.lightbox} aria-label="生活照片放大查看" onClose={()=>photoTrigger.current?.focus()} onClick={event=>{if(event.target===event.currentTarget)dialog.current?.close();}} onKeyDown={event=>{if(event.key==="ArrowRight"){event.preventDefault();move(1);}if(event.key==="ArrowLeft"){event.preventDefault();move(-1);}}}><div className={s.lightboxInner}><button className={s.close} onClick={()=>dialog.current?.close()} aria-label="关闭照片"><X/></button><img src={asset(`/photos/${photos[active].image}`)} alt={photos[active].caption}/><div className={s.lightboxCaption}><h3>{photos[active].title}</h3><p>{photos[active].caption}</p></div><div className={s.lightboxControls}><button onClick={()=>move(-1)} aria-label="上一张放大照片"><ChevronLeft/> 上一张</button><span>{active+1} / {photos.length}</span><button onClick={()=>move(1)} aria-label="下一张放大照片">下一张 <ChevronRight/></button></div></div></dialog>
+    <dialog ref={dialog} className={s.lightbox} aria-label="生活照片放大查看" onClose={()=>photoTrigger.current?.focus()} onClick={event=>{if(event.target===event.currentTarget)dialog.current?.close();}} onKeyDown={event=>{if(event.key==="ArrowRight"){event.preventDefault();move(1);}if(event.key==="ArrowLeft"){event.preventDefault();move(-1);}}}><div className={s.lightboxInner}><button className={s.close} onClick={()=>dialog.current?.close()} aria-label="关闭照片"><X/></button><img src={asset(`/photos/${photos[active].image}`)} alt={photos[active].caption} loading="lazy"/><div className={s.lightboxCaption}><h3>{photos[active].title}</h3><p>{photos[active].caption}</p></div><div className={s.lightboxControls}><button onClick={()=>move(-1)} aria-label="上一张放大照片"><ChevronLeft/> 上一张</button><span>{active+1} / {photos.length}</span><button onClick={()=>move(1)} aria-label="下一张放大照片">下一张 <ChevronRight/></button></div></div></dialog>
   </div>;
 }

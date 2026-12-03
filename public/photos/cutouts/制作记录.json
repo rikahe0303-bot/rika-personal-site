@@ -1,0 +1,13 @@
+{
+  "tool": "built-in image_gen; transparent_background=true",
+  "source_document": "何丽江个人说明.pptx",
+  "selected": [
+    "cafe-color.png",
+    "forest-color.png",
+    "panghu-color.png",
+    "beads-color.png"
+  ],
+  "prompt_constraints": "Remove only the background; preserve the original photographic subject, face, pose, clothing, details and original colors. Output genuine transparent alpha, no background, no white outline, no text, no added shadow.",
+  "website_assets": "WebP versions retain alpha; original PNGs retained beside them.",
+  "mountain_cutout": "Existing SVG clipping of original image2.jpeg, rendered in full color."
+}
