@@ -8,3 +8,5 @@ Local source: sibling directory rika-bruno-world. Apply rika-customization.patch
 run npm ci and npm run build, then copy dist into public/world. Vite base must remain ./.
 Build-time environment: VITE_SERVER_URL empty, VITE_GAME_PUBLIC=1, VITE_COMPRESSED=1,
 VITE_WHISPERS_COUNT=30; VITE_MUSIC and VITE_LOG empty. Multiplayer is not connected.
+
+Chinese localization: copy ChineseTextures.js into sources/Game before building after applying the patch. All UI and exhibit descriptions are localized; device keys and library names remain unchanged.
