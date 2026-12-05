@@ -1,0 +1,208 @@
+diff --git a/sources/Game/Title.js b/sources/Game/Title.js
+index a6c0f17..7f110a8 100644
+--- a/sources/Game/Title.js
++++ b/sources/Game/Title.js
+@@ -85,7 +85,7 @@ export class Title
+             }
+ 
+             
+-            document.title = 'Bruno' + title.join('')
++            document.title = 'Rika' + title.join('')
+         }
+     }
+ }
+diff --git a/sources/data/projects.js b/sources/data/projects.js
+index fe32a6a..809d05a 100644
+--- a/sources/data/projects.js
++++ b/sources/data/projects.js
+@@ -1,6 +1,6 @@
+ export default [
+     {
+-        title: 'Three.js Journey',
++        title: '原作示例 · Three.js Journey',
+         titleSmall: [ 'Three.js', 'Journey' ],
+         url: 'https://threejs-journey.com',
+         attributes:
+@@ -19,7 +19,7 @@ export default [
+         ]
+     },
+     // {
+-    //     title: 'Chartogne Taillet',
++    //     title: '原作示例 · Chartogne Taillet',
+     //     titleSmall: [ 'Chartogne', 'Taillet' ],
+     //     url: 'https://chartogne-taillet.com',
+     //     attributes:
+@@ -37,7 +37,7 @@ export default [
+     //     ]
+     // },
+     {
+-        title: 'Bonhomme | 10 ans',
++        title: '原作示例 · Bonhomme | 10 ans',
+         titleSmall: [ 'Bonhomme', '10 ans' ],
+         url: 'https://anniversary.bonhommeparis.com',
+         attributes:
+@@ -54,7 +54,7 @@ export default [
+         ]
+     },
+     {
+-        title: 'Madbox',
++        title: '原作示例 · Madbox',
+         titleSmall: [ 'Madbox' ],
+         url: 'https://madbox.io',
+         attributes:
+@@ -72,7 +72,7 @@ export default [
+         ]
+     },
+     {
+-        title: 'Luni',
++        title: '原作示例 · Luni',
+         titleSmall: [ 'Luni' ],
+         url: 'https://www.luni.app',
+         attributes:
+@@ -91,7 +91,7 @@ export default [
+         ]
+     },
+     {
+-        title: 'Scout',
++        title: '原作示例 · Scout',
+         titleSmall: [ 'Scout' ],
+         url: 'https://scout-omega.vercel.app',
+         attributes:
+@@ -108,7 +108,7 @@ export default [
+         ]
+     },
+     {
+-        title: 'Prior Holdings',
++        title: '原作示例 · Prior Holdings',
+         titleSmall: [ 'Prio', 'Holdings' ],
+         url: 'https://prior.co.jp/discover/en',
+         attributes:
+@@ -125,7 +125,7 @@ export default [
+         ]
+     },
+     {
+-        title: 'Orano',
++        title: '原作示例 · Orano',
+         titleSmall:  'Orano',
+         url: 'https://www.orano.group/experience/innovation/en',
+         attributes:
+@@ -142,7 +142,7 @@ export default [
+         ]
+     },
+     {
+-        title: 'Citrix / Redbull',
++        title: '原作示例 · Citrix / Redbull',
+         titleSmall: ['Citrix', 'Redbull'],
+         url: 'https://thenewmobileworkforce.imm-g-prod.com',
+         attributes:
+@@ -159,4 +159,5 @@ export default [
+             'citrix-redbull-3.ktx',
+         ]
+     }
+-]
+\ No newline at end of file
++]
++// Original project exhibits remain attributed reference examples.
+diff --git a/sources/data/social.js b/sources/data/social.js
+index 49464b2..ccc6902 100644
+--- a/sources/data/social.js
++++ b/sources/data/social.js
+@@ -1,10 +1,6 @@
+ export default [
+-    { name: 'X', url: 'https://x.com/bruno_simon', align: 'right' },
+-    { name: 'Bluesky', url: 'https://bsky.app/profile/bruno-simon.bsky.social', align: 'right' },
+-    { name: 'Youtube', url: 'https://www.youtube.com/@BrunoSimon', align: 'right' },
+-    { name: 'Mail', url: 'mailto:simon.bruno.77@gmail.com', align: 'right' },
+-    { name: 'Twitch', url: 'https://www.twitch.tv/bruno_simon_dev', align: 'right' },
+-    { name: 'GitHub', url: 'https://github.com/brunosimon', align: 'right' },
+-    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/simonbruno77/', align: 'left' },
+-    { name: 'Discord', modal: 'discord', align: 'left' },
+-]
+\ No newline at end of file
++ {name: 'Rika GitHub', url: 'https://github.com/rikahe0303-bot', align: 'right'},
++ {name: 'About Rika', url: '../about/', align: 'right'},
++ {name: 'Aesthetic Skill', url: 'https://github.com/rikahe0303-bot/aesthetic-upgrade', align: 'right'},
++ {name: 'Original Source MIT', url: 'https://github.com/brunosimon/folio-2025', align: 'left'}
++]
+diff --git a/sources/index.html b/sources/index.html
+index fc394d3..d42577e 100644
+--- a/sources/index.html
++++ b/sources/index.html
+@@ -3,24 +3,24 @@
+ <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-    <title>Bruno's</title>
++    <title>Rika · 何丽江的可玩作品集</title>
+ 
+-    <meta name="description" content="Bruno Simon's creative portfolio">
++    <meta name="description" content="Rika 的可玩作品集 · 基于 Bruno Simon MIT 开源工程改编">
+ 
+-    <meta itemprop="name" content="Bruno Simon">
+-    <meta itemprop="description" content="Bruno Simon's creative portfolio">
++    <meta itemprop="name" content="Rika · 何丽江">
++    <meta itemprop="description" content="Rika 的可玩作品集 · 基于 Bruno Simon MIT 开源工程改编">
+     <meta itemprop="image" content="https://bruno-simon.com/social/share-image.png?cb=a">
+ 
+     <meta name="twitter:card" content="summary_large_image">
+-    <meta name="twitter:title" content="Bruno Simon">
+-    <meta name="twitter:description" content="Bruno Simon's creative portfolio">
++    <meta name="twitter:title" content="Rika · 何丽江">
++    <meta name="twitter:description" content="Rika 的可玩作品集 · 基于 Bruno Simon MIT 开源工程改编">
+     <meta name="twitter:image" content="https://bruno-simon.com/social/share-image.png?cb=a">
+ 
+     <meta property="og:site_name" content="Three.js Journey">
+     <meta property="og:type" content="website">
+     <meta property="og:url" content="https://bruno-simon.com/">
+-    <meta property="og:title" content="Bruno Simon">
+-    <meta property="og:description" content="Bruno Simon's creative portfolio">
++    <meta property="og:title" content="Rika · 何丽江">
++    <meta property="og:description" content="Rika 的可玩作品集 · 基于 Bruno Simon MIT 开源工程改编">
+     <meta property="og:image" content="https://bruno-simon.com/social/share-image.png?cb=a">
+ 
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+@@ -33,7 +33,7 @@
+     <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg" loading="lazy" />
+     <link rel="shortcut icon" href="/favicons/favicon.ico" />
+     <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
+-    <meta name="apple-mobile-web-app-title" content="Bruno's" />
++    <meta name="apple-mobile-web-app-title" content="Rika" />
+     <link rel="manifest" href="/favicons/site.webmanifest" />
+ 
+     <link rel="preload" href="/respawns/respawnsReferences-compressed.glb" as="fetch" crossorigin>
+@@ -41,17 +41,9 @@
+     <link rel="preload" href="/intro/sound.ktx" as="fetch" crossorigin>
+     <link rel="preload" href="/palette.ktx" as="fetch" crossorigin>
+     
+-    <!-- Analytics -->
+-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JMSN30BQ5J"></script>
+-    <script>
+-        window.dataLayer = window.dataLayer || [];
+-        function gtag(){dataLayer.push(arguments);}
+-        gtag('js', new Date());
+-
+-        gtag('config', '%VITE_ANALYTICS_TAG%');
+-    </script>
++    
+ </head>
+-<body>
++<body><nav style="position:fixed;z-index:9999;top:16px;left:16px;background:#fffef0ed;border-radius:16px;padding:12px 18px;font:16px system-ui;color:#302b25"><b>RIKA 的世界</b> · <a href="../about/">认识我</a> · <a href="https://github.com/rikahe0303-bot/rika-creative-skills">我的 Skills</a> · <a href="../about/">个人主页</a><br><small>场景引擎与原作示例：Bruno Simon · MIT</small></nav>
+ 
+     <div class="js-fonts-loader fonts-loader">
+         <div class="font nunito" data-font="400 20px Nunito"> </div>
+@@ -224,11 +216,11 @@
+                         <!-- Intro -->
+                         <div class="js-content content home-content">
+                             <div class="content-inner">
+-                                <div class="title">Bruno's Home</div>
++                                <div class="title">Rika 的创作世界</div>
+                                 <p class="text">Welcome!</p>
+-                                <p class="text">My name is <strong>Bruno Simon</strong>, and I'm a <strong>creative developer</strong> (mostly for the web).</p>
+-                                <p class="text">This is my portfolio. Please drive around to learn more about me and discover the many secrets of this world.</p>
+-                                <p class="text">And don't break anything!</p>
++                                <p class="text">我是 <strong>何丽江 Rika</strong>，也叫水水，专注<strong>内容策划、IP 运营与 AI 创作</strong>。</p>
++                                <p class="text">开着小车探索我的世界。驾驶、跳跃、碰撞，慢慢发现不同区域。场景与交互基于 Bruno Simon 的 MIT 开源作品改编，原作项目与制作说明保留作者署名，不作为我的原创作品。</p>
++                                <p class="text">按方向键驾驶 · 空格跳跃 · Shift 加速 · Enter 互动</p>
+                             </div>
+                         </div>
+ 

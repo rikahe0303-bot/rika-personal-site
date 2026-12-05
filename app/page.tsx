@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import CollageHome from "./components/collage-home";
+import PlayableHome from "./components/playable-home";
 
 export const metadata: Metadata = {
-  title: "Rika 何丽江 · 把生活拼成喜欢的样子",
-  description: "我是何丽江，也可以叫我水水。了解我的技能：IP 操盘与情感陪伴。认真表达，也认真倾听。",
-  openGraph: { title: "Rika 何丽江 · 把生活拼成喜欢的样子", description: "我是水水，来自云南，生活在西安。认真表达，也认真倾听。" },
+  title: "何丽江 · 内容与创作",
+  description: "何丽江，也叫水水。内容策划、IP 运营与 AI 创作。认识我，看看我的项目与日常。",
+  openGraph: { title: "何丽江 · 内容与创作", description: "内容策划、IP 运营与 AI 创作。项目、工具与日常。" },
 };
 
 export default function Home() {
-  return <CollageHome />;
+  return <PlayableHome />;
 }
