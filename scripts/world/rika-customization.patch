@@ -106,7 +106,7 @@ index 0c8d94f..7271ad7 100644
  
          for(const item of this.locations.items)
 diff --git a/sources/Game/Materials.js b/sources/Game/Materials.js
-index 9e422d7..2d47feb 100644
+index 9e422d7..a1bb104 100644
 --- a/sources/Game/Materials.js
 +++ b/sources/Game/Materials.js
 @@ -1,3 +1,4 @@
@@ -120,7 +120,7 @@ index 9e422d7..2d47feb 100644
      {
 +        const translatedLabels = {
 +            blackboardLabels: ['方向键切换作品', '回车访问 空格返回'],
-+            projectsLabels: ['原作项目展示', '职责 团队 合作'],
++            projectsLabels: ['水水的创作项目', '方向 个人项目 AI 协作'],
 +            bowlingLabelStrike: ['全中'],
 +            circuitBrand: ['水水的赛车跑道']
 +        }
@@ -307,6 +307,18 @@ index c82f1bd..80497c0 100644
              InteractivePoints.ALIGN_LEFT,
              InteractivePoints.STATE_CONCEALED,
              () =>
+diff --git a/sources/Game/World/Areas/CareerArea.js b/sources/Game/World/Areas/CareerArea.js
+index 2eb7e82..fd7bbb8 100644
+--- a/sources/Game/World/Areas/CareerArea.js
++++ b/sources/Game/World/Areas/CareerArea.js
+@@ -152,6 +152,7 @@ export class CareerArea extends Area
+     {
+         this.year = {}
+         this.year.group = this.references.items.get('year')[0]
++        this.year.group.visible = false // No unverified employment years
+         this.year.originZ = this.year.group.position.z
+         this.year.size = 17
+         this.year.offsetTarget = 0
 diff --git a/sources/Game/World/Areas/CircuitArea.js b/sources/Game/World/Areas/CircuitArea.js
 index bb760e6..5318bd2 100644
 --- a/sources/Game/World/Areas/CircuitArea.js
@@ -360,8 +372,21 @@ index 5bd7de9..a2deeba 100644
  
          const canvas = document.createElement('canvas')
          canvas.style.position = 'fixed'
+diff --git a/sources/Game/World/Areas/EasterArea.js b/sources/Game/World/Areas/EasterArea.js
+index 9fa1080..9d4c330 100644
+--- a/sources/Game/World/Areas/EasterArea.js
++++ b/sources/Game/World/Areas/EasterArea.js
+@@ -14,7 +14,7 @@ export class EasterArea extends Area
+     {
+         this.interactivePoint = this.game.interactivePoints.create(
+             this.references.items.get('interactivePoint')[0].position,
+-            'Easter event',
++            '隐藏彩蛋',
+             InteractivePoints.ALIGN_RIGHT,
+             InteractivePoints.STATE_CONCEALED,
+             () =>
 diff --git a/sources/Game/World/Areas/LabArea.js b/sources/Game/World/Areas/LabArea.js
-index 6873702..3a51fc4 100644
+index 6873702..a1d94d8 100644
 --- a/sources/Game/World/Areas/LabArea.js
 +++ b/sources/Game/World/Areas/LabArea.js
 @@ -90,7 +90,7 @@ export class LabArea extends Area
@@ -373,6 +398,31 @@ index 6873702..3a51fc4 100644
              InteractivePoints.ALIGN_RIGHT,
              InteractivePoints.STATE_CONCEALED,
              () =>
+@@ -465,12 +465,14 @@ export class LabArea extends Area
+                 resource = {}
+                 resource.loaded = false
+ 
+-                const loader = this.game.resourcesLoader.getLoader('textureKtx')
++                const loader = this.game.resourcesLoader.getLoader('texture')
+ 
+                 loader.load(
+                     path,
+                     (loadedTexture) =>
+                     {
++                        loadedTexture.flipY = false
++                        loadedTexture.colorSpace = THREE.SRGBColorSpace
+                         resource.texture = loadedTexture
+                         resource.colorSpace = THREE.SRGBColorSpace
+                         resource.flipY = false
+@@ -838,7 +840,7 @@ export class LabArea extends Area
+                         if(mini.startedLoading)
+                             return
+ 
+-                        const loader = this.game.resourcesLoader.getLoader('textureKtx')
++                        const loader = this.game.resourcesLoader.getLoader('texture')
+ 
+                         loader.load(
+                             `lab/images/${project.imageMini}`,
 diff --git a/sources/Game/World/Areas/LandingArea.js b/sources/Game/World/Areas/LandingArea.js
 index d221a8a..c0a32ad 100644
 --- a/sources/Game/World/Areas/LandingArea.js
@@ -396,7 +446,7 @@ index d221a8a..c0a32ad 100644
              InteractivePoints.STATE_CONCEALED,
              () =>
 diff --git a/sources/Game/World/Areas/ProjectsArea.js b/sources/Game/World/Areas/ProjectsArea.js
-index 683b2fb..fdde40d 100644
+index 683b2fb..48fcb11 100644
 --- a/sources/Game/World/Areas/ProjectsArea.js
 +++ b/sources/Game/World/Areas/ProjectsArea.js
 @@ -87,7 +87,7 @@ export class ProjectsArea extends Area
@@ -408,6 +458,22 @@ index 683b2fb..fdde40d 100644
              InteractivePoints.ALIGN_RIGHT,
              InteractivePoints.STATE_CONCEALED,
              () =>
+@@ -479,12 +479,14 @@ export class ProjectsArea extends Area
+                 resource = {}
+                 resource.loaded = false
+ 
+-                const loader = this.game.resourcesLoader.getLoader('textureKtx')
++                const loader = this.game.resourcesLoader.getLoader('texture')
+ 
+                 loader.load(
+                     path,
+                     (loadedTexture) =>
+                     {
++                        loadedTexture.flipY = false
++                        loadedTexture.colorSpace = THREE.SRGBColorSpace
+                         resource.texture = loadedTexture
+                         resource.colorSpace = THREE.SRGBColorSpace
+                         resource.flipY = false
 diff --git a/sources/Game/World/Areas/SocialArea.js b/sources/Game/World/Areas/SocialArea.js
 index ccaa502..130e3e1 100644
 --- a/sources/Game/World/Areas/SocialArea.js
@@ -422,10 +488,10 @@ index ccaa502..130e3e1 100644
              InteractivePoints.STATE_CONCEALED,
              () =>
 diff --git a/sources/Game/World/Areas/TimeMachineArea.js b/sources/Game/World/Areas/TimeMachineArea.js
-index 889ab91..0d147dd 100644
+index 889ab91..f07ef5a 100644
 --- a/sources/Game/World/Areas/TimeMachineArea.js
 +++ b/sources/Game/World/Areas/TimeMachineArea.js
-@@ -19,7 +19,7 @@ export class TimeMachineArea extends Area
+@@ -19,12 +19,12 @@ export class TimeMachineArea extends Area
      {
          this.interactivePoint = this.game.interactivePoints.create(
              this.references.items.get('interactivePoint')[0].position,
@@ -434,6 +500,12 @@ index 889ab91..0d147dd 100644
              InteractivePoints.ALIGN_RIGHT,
              InteractivePoints.STATE_CONCEALED,
              () =>
+             {
+-                window.open('https://2019.bruno-simon.com')
++                window.open('https://rikahe0303-bot.github.io/rika-personal-site/about/')
+             },
+             () =>
+             {
 diff --git a/sources/Game/World/Bubble.js b/sources/Game/World/Bubble.js
 index f437706..3610d8e 100644
 --- a/sources/Game/World/Bubble.js
@@ -875,261 +947,350 @@ index 7f18e09..d8d8529 100644
      ],
  ]
 diff --git a/sources/data/lab.js b/sources/data/lab.js
-index 38a28a8..ed3c187 100644
+index 38a28a8..e8b96ac 100644
 --- a/sources/data/lab.js
 +++ b/sources/data/lab.js
-@@ -1,78 +1,78 @@
+@@ -1,80 +1,26 @@
  export default [
-     {
+-    {
 -        title: 'Black Hole',
-+        title: '黑洞',
-         url: 'https://awwwards-2022-workshop.vercel.app',
-         image: 'black-hole.ktx',
-         imageMini: 'black-hole-mini.ktx'
-     },
-     {
+-        url: 'https://awwwards-2022-workshop.vercel.app',
+-        image: 'black-hole.ktx',
+-        imageMini: 'black-hole-mini.ktx'
+-    },
+-    {
 -        title: 'Infinite World',
-+        title: '无限世界',
-         url: 'https://infinite-world.vercel.app',
-         image: 'infinite-world.ktx',
-         imageMini: 'infinite-world-mini.ktx'
-     },
-     {
+-        url: 'https://infinite-world.vercel.app',
+-        image: 'infinite-world.ktx',
+-        imageMini: 'infinite-world-mini.ktx'
+-    },
+-    {
 -        title: 'My Room in 3D',
-+        title: '三维房间',
-         url: 'https://my-room-in-3d.vercel.app',
-         image: 'my-room-in-3d.ktx',
-         imageMini: 'my-room-in-3d-mini.ktx',
-     },
-     {
+-        url: 'https://my-room-in-3d.vercel.app',
+-        image: 'my-room-in-3d.ktx',
+-        imageMini: 'my-room-in-3d-mini.ktx',
+-    },
+-    {
 -        title: 'Particles System',
-+        title: '粒子系统',
-         url: 'https://three-js-tsl-particles-system.vercel.app',
-         image: 'particles-system.ktx',
-         imageMini: 'particles-system-mini.ktx'
-     },
-     {
+-        url: 'https://three-js-tsl-particles-system.vercel.app',
+-        image: 'particles-system.ktx',
+-        imageMini: 'particles-system-mini.ktx'
+-    },
+-    {
 -        title: 'Stylized Low Poly',
-+        title: '低多边形风格',
-         url: 'https://stylized-low-poly.vercel.app',
-         image: 'stylized-low-poly.ktx',
-         imageMini: 'stylized-low-poly-mini.ktx'
-     },
-     {
+-        url: 'https://stylized-low-poly.vercel.app',
+-        image: 'stylized-low-poly.ktx',
+-        imageMini: 'stylized-low-poly-mini.ktx'
+-    },
+-    {
 -        title: 'Holographic terrain',
-+        title: '全息地形',
-         url: 'https://experiment-holographic-terrain.vercel.app',
-         image: 'holographic-terrain.ktx',
-         imageMini: 'holographic-terrain-mini.ktx'
-     },
-     {
+-        url: 'https://experiment-holographic-terrain.vercel.app',
+-        image: 'holographic-terrain.ktx',
+-        imageMini: 'holographic-terrain-mini.ktx'
+-    },
+-    {
 -        title: 'Woodkid Volcano Robot',
-+        title: '火山机器人',
-         url: 'https://experiment-woodkid-volcano-robot.vercel.app',
-         image: 'woodkid-volcano-robot.ktx',
-         imageMini: 'woodkid-volcano-robot-mini.ktx'
-     },
-     {
+-        url: 'https://experiment-woodkid-volcano-robot.vercel.app',
+-        image: 'woodkid-volcano-robot.ktx',
+-        imageMini: 'woodkid-volcano-robot-mini.ktx'
+-    },
+-    {
 -        title: 'Bounce Friday',
-+        title: '弹跳星期五',
-         url: 'https://threejs-journey.com/apps/bounce-friday/',
-         image: 'bounce-friday.ktx',
-         imageMini: 'bounce-friday-mini.ktx'
-     },
-     {
+-        url: 'https://threejs-journey.com/apps/bounce-friday/',
+-        image: 'bounce-friday.ktx',
+-        imageMini: 'bounce-friday-mini.ktx'
+-    },
+-    {
 -        title: 'VFX flames',
-+        title: '火焰特效',
-         url: 'https://threejs.org/examples/webgpu_tsl_vfx_flames.html',
-         image: 'vfx-flames.ktx',
-         imageMini: 'vfx-flames-mini.ktx'
-     },
-     {
+-        url: 'https://threejs.org/examples/webgpu_tsl_vfx_flames.html',
+-        image: 'vfx-flames.ktx',
+-        imageMini: 'vfx-flames-mini.ktx'
+-    },
+-    {
 -        title: 'VFX tornado',
-+        title: '龙卷风特效',
-         url: 'https://threejs.org/examples/webgpu_tsl_vfx_tornado.html',
-         image: 'vfx-tornado.ktx',
-         imageMini: 'vfx-tornado-mini.ktx'
-     },
-     {
+-        url: 'https://threejs.org/examples/webgpu_tsl_vfx_tornado.html',
+-        image: 'vfx-tornado.ktx',
+-        imageMini: 'vfx-tornado-mini.ktx'
+-    },
+-    {
 -        title: 'DOOM Portal',
-+        title: '异世界传送门',
-         url: 'https://doom-portal-in-webgl.vercel.app',
-         image: 'doom-portal.ktx',
-         imageMini: 'doom-portal-mini.ktx'
-     },
-     {
+-        url: 'https://doom-portal-in-webgl.vercel.app',
+-        image: 'doom-portal.ktx',
+-        imageMini: 'doom-portal-mini.ktx'
+-    },
+-    {
 -        title: 'Organic Sphere',
-+        title: '有机球体',
-         url: 'https://organic-sphere.vercel.app',
-         image: 'organic-sphere.ktx',
-         imageMini: 'organic-sphere-mini.ktx'
-     },
-     {
+-        url: 'https://organic-sphere.vercel.app',
+-        image: 'organic-sphere.ktx',
+-        imageMini: 'organic-sphere-mini.ktx'
+-    },
+-    {
 -        title: 'Attractors',
-+        title: '吸引子',
-         url: 'https://threejs.org/examples/webgpu_tsl_compute_attractors_particles.html',
-         image: 'attractors.ktx',
-         imageMini: 'attractors-mini.ktx'
-diff --git a/sources/data/projects.js b/sources/data/projects.js
-index fe32a6a..87e66ad 100644
---- a/sources/data/projects.js
-+++ b/sources/data/projects.js
-@@ -1,11 +1,11 @@
- export default [
-     {
--        title: 'Three.js Journey',
--        titleSmall: [ 'Three.js', 'Journey' ],
-+        title: '原作示例 · 三维网页开发课程',
-+        titleSmall: [ "原作项目" ],
-         url: 'https://threejs-journey.com',
-         attributes:
-         {
--            role: [ 'developer', 'formater' ],
-+            role: [ '开发', '课程讲师' ],
-             with: [ 'Hervé Studio', 'Bonhomme Paris' ]
-         },
-         distinctions: [ 'fwa' ], // 'awwwards', 'fwa', 'cssda'
-@@ -19,13 +19,13 @@ export default [
-         ]
-     },
-     // {
--    //     title: 'Chartogne Taillet',
--    //     titleSmall: [ 'Chartogne', 'Taillet' ],
-+    //     title: '原作示例 · Chartogne Taillet',
-+    //     titleSmall: [ "原作项目" ],
-     //     url: 'https://chartogne-taillet.com',
-     //     attributes:
-     //     {
-     //         at: 'Immersive Garden',
--    //         role: 'WebGL developer',
-+    //         role: '三维网页开发',
-     //         with: 'Rémi Tran'
-     //     },
-     //     distinctions: [ 'awwwards', 'cssda', 'fwa' ], // 'awwwards', 'fwa', 'cssda'
-@@ -37,12 +37,12 @@ export default [
-     //     ]
-     // },
-     {
--        title: 'Bonhomme | 10 ans',
--        titleSmall: [ 'Bonhomme', '10 ans' ],
-+        title: '原作示例 · 十周年互动体验',
-+        titleSmall: [ "原作项目" ],
-         url: 'https://anniversary.bonhommeparis.com',
-         attributes:
-         {
--            role: 'WebGL developer',
-+            role: '三维网页开发',
-             with: 'Bonhomme Paris'
-         },
-         distinctions: [ 'awwwards', 'fwa' ],
-@@ -54,12 +54,12 @@ export default [
-         ]
-     },
-     {
--        title: 'Madbox',
--        titleSmall: [ 'Madbox' ],
-+        title: '原作示例 · 游戏创意工作室',
-+        titleSmall: [ "原作项目" ],
-         url: 'https://madbox.io',
-         attributes:
-         {
--            role: 'WebGL developer',
-+            role: '三维网页开发',
-             at: 'Hervé Studio',
-             with: 'Lei Xing'
-         },
-@@ -72,12 +72,12 @@ export default [
-         ]
-     },
-     {
--        title: 'Luni',
--        titleSmall: [ 'Luni' ],
-+        title: '原作示例 · 数字产品体验',
-+        titleSmall: [ "原作项目" ],
-         url: 'https://www.luni.app',
-         attributes:
-         {
--            role: 'WebGL developer',
-+            role: '三维网页开发',
-             at: 'Hervé Studio',
-             with: 'Loïc Belaidremesal'
-         },
-@@ -91,12 +91,12 @@ export default [
-         ]
-     },
-     {
--        title: 'Scout',
--        titleSmall: [ 'Scout' ],
-+        title: '原作示例 · 创意工作室',
-+        titleSmall: [ "原作项目" ],
-         url: 'https://scout-omega.vercel.app',
-         attributes:
-         {
--            role: 'WebGL developer',
-+            role: '三维网页开发',
-             at: 'Hervé Studio'
-         },
-         distinctions: [  ],
-@@ -108,12 +108,12 @@ export default [
-         ]
-     },
-     {
--        title: 'Prior Holdings',
--        titleSmall: [ 'Prio', 'Holdings' ],
-+        title: '原作示例 · 品牌互动官网',
-+        titleSmall: [ "原作项目" ],
-         url: 'https://prior.co.jp/discover/en',
-         attributes:
-         {
--            role: [ 'Front developer', 'WebGL developer' ],
-+            role: [ 'Front developer', '三维网页开发' ],
-             at: 'Immersive Garden'
-         },
-         distinctions: [ 'awwwards', 'cssda', 'fwa' ],
-@@ -125,12 +125,12 @@ export default [
-         ]
-     },
-     {
--        title: 'Orano',
-+        title: '原作示例 · 能源品牌官网',
-         titleSmall:  'Orano',
-         url: 'https://www.orano.group/experience/innovation/en',
-         attributes:
-         {
--            role: [ 'Front developer', 'WebGL developer' ],
-+            role: [ 'Front developer', '三维网页开发' ],
-             at: 'Immersive Garden'
-         },
-         distinctions: [ 'awwwards', 'cssda', 'fwa' ],
-@@ -142,12 +142,12 @@ export default [
-         ]
-     },
-     {
--        title: 'Citrix / Redbull',
--        titleSmall: ['Citrix', 'Redbull'],
-+        title: '原作示例 · 赛车品牌互动体验',
-+        titleSmall: [ "原作项目" ],
-         url: 'https://thenewmobileworkforce.imm-g-prod.com',
-         attributes:
-         {
--            role: [ 'WebGL developer' ],
-+            role: [ '三维网页开发' ],
-             at: 'Immersive Garden',
-             with: [ 'Damien Doussaud', 'Quentin Leclercq' ]
-         },
-@@ -159,4 +159,5 @@ export default [
-             'citrix-redbull-3.ktx',
-         ]
-     }
+-        url: 'https://threejs.org/examples/webgpu_tsl_compute_attractors_particles.html',
+-        image: 'attractors.ktx',
+-        imageMini: 'attractors-mini.ktx'
+-    }
 -]
 \ No newline at end of file
++  {
++    "title": "小羊牧场",
++    "url": "https://rikahe0303-bot.github.io/rika-personal-site/sheep-pasture/",
++    "image": "rika-lab-0.svg",
++    "imageMini": "rika-lab-0.svg"
++  },
++  {
++    "title": "万圣小乐园",
++    "url": "https://rikahe0303-bot.github.io/rika-personal-site/halloween-park/",
++    "image": "rika-lab-1.svg",
++    "imageMini": "rika-lab-1.svg"
++  },
++  {
++    "title": "海洋氛围实验",
++    "url": "https://rikahe0303-bot.github.io/rika-personal-site/codex-ocean-background/",
++    "image": "rika-lab-2.svg",
++    "imageMini": "rika-lab-2.svg"
++  },
++  {
++    "title": "水水的可玩主页",
++    "url": "https://rikahe0303-bot.github.io/rika-personal-site/",
++    "image": "rika-lab-3.svg",
++    "imageMini": "rika-lab-3.svg"
++  }
 +]
-+// Original project exhibits remain attributed reference examples.
+diff --git a/sources/data/projects.js b/sources/data/projects.js
+index fe32a6a..d54ce64 100644
+--- a/sources/data/projects.js
++++ b/sources/data/projects.js
+@@ -1,162 +1,66 @@
+ export default [
+-    {
+-        title: 'Three.js Journey',
+-        titleSmall: [ 'Three.js', 'Journey' ],
+-        url: 'https://threejs-journey.com',
+-        attributes:
+-        {
+-            role: [ 'developer', 'formater' ],
+-            with: [ 'Hervé Studio', 'Bonhomme Paris' ]
+-        },
+-        distinctions: [ 'fwa' ], // 'awwwards', 'fwa', 'cssda'
+-        images:
+-        [
+-            'threejs-journey-1.ktx',
+-            'threejs-journey-2.ktx',
+-            'threejs-journey-3.ktx',
+-            'threejs-journey-4.ktx',
+-            'threejs-journey-5.ktx',
+-        ]
++  {
++    "title": "Rika 创作导演",
++    "titleSmall": [
++      "导演工作台"
++    ],
++    "url": "https://rikahe0303-bot.github.io/rika-personal-site/rika-director/",
++    "attributes": {
++      "role": "创意梳理 · 脚本分镜",
++      "at": "个人项目",
++      "with": "AI 协作实践"
+     },
+-    // {
+-    //     title: 'Chartogne Taillet',
+-    //     titleSmall: [ 'Chartogne', 'Taillet' ],
+-    //     url: 'https://chartogne-taillet.com',
+-    //     attributes:
+-    //     {
+-    //         at: 'Immersive Garden',
+-    //         role: 'WebGL developer',
+-    //         with: 'Rémi Tran'
+-    //     },
+-    //     distinctions: [ 'awwwards', 'cssda', 'fwa' ], // 'awwwards', 'fwa', 'cssda'
+-    //     images:
+-    //     [
+-    //         'chartogne-taillet-1.ktx',
+-    //         'chartogne-taillet-2.ktx',
+-    //         'chartogne-taillet-3.ktx',
+-    //     ]
+-    // },
+-    {
+-        title: 'Bonhomme | 10 ans',
+-        titleSmall: [ 'Bonhomme', '10 ans' ],
+-        url: 'https://anniversary.bonhommeparis.com',
+-        attributes:
+-        {
+-            role: 'WebGL developer',
+-            with: 'Bonhomme Paris'
+-        },
+-        distinctions: [ 'awwwards', 'fwa' ],
+-        images:
+-        [
+-            'bonhomme-10-ans-1.ktx',
+-            'bonhomme-10-ans-2.ktx',
+-            'bonhomme-10-ans-3.ktx',
+-        ]
++    "distinctions": [],
++    "images": [
++      "rika-project-0.svg"
++    ]
++  },
++  {
++    "title": "审美外挂",
++    "titleSmall": [
++      "审美外挂"
++    ],
++    "url": "https://rikahe0303-bot.github.io/aesthetic-upgrade/",
++    "attributes": {
++      "role": "配色构图 · 视觉精修",
++      "at": "个人项目",
++      "with": "AI 协作实践"
+     },
+-    {
+-        title: 'Madbox',
+-        titleSmall: [ 'Madbox' ],
+-        url: 'https://madbox.io',
+-        attributes:
+-        {
+-            role: 'WebGL developer',
+-            at: 'Hervé Studio',
+-            with: 'Lei Xing'
+-        },
+-        distinctions: [ 'awwwards' ],
+-        images:
+-        [
+-            'madbox-1.ktx',
+-            'madbox-2.ktx',
+-            'madbox-3.ktx',
+-        ]
++    "distinctions": [],
++    "images": [
++      "rika-project-1.svg"
++    ]
++  },
++  {
++    "title": "我的创作技能库",
++    "titleSmall": [
++      "创作技能库"
++    ],
++    "url": "https://github.com/rikahe0303-bot/rika-creative-skills",
++    "attributes": {
++      "role": "创作流程 · AI 协作",
++      "at": "个人项目",
++      "with": "AI 协作实践"
+     },
+-    {
+-        title: 'Luni',
+-        titleSmall: [ 'Luni' ],
+-        url: 'https://www.luni.app',
+-        attributes:
+-        {
+-            role: 'WebGL developer',
+-            at: 'Hervé Studio',
+-            with: 'Loïc Belaidremesal'
+-        },
+-        distinctions: [ 'awwwards', 'fwa' ],
+-        images:
+-        [
+-            'luni-1.ktx',
+-            'luni-2.ktx',
+-            'luni-3.ktx',
+-            'luni-4.ktx',
+-        ]
++    "distinctions": [],
++    "images": [
++      "rika-project-2.svg"
++    ]
++  },
++  {
++    "title": "十五种 MG 风格",
++    "titleSmall": [
++      "动态风格库"
++    ],
++    "url": "https://rikahe0303-bot.github.io/mg-styles-15/?lang=zh",
++    "attributes": {
++      "role": "风格整理 · 动态参考",
++      "at": "个人项目",
++      "with": "AI 协作实践"
+     },
+-    {
+-        title: 'Scout',
+-        titleSmall: [ 'Scout' ],
+-        url: 'https://scout-omega.vercel.app',
+-        attributes:
+-        {
+-            role: 'WebGL developer',
+-            at: 'Hervé Studio'
+-        },
+-        distinctions: [  ],
+-        images:
+-        [
+-            'scout-1.ktx',
+-            'scout-2.ktx',
+-            'scout-3.ktx',
+-        ]
+-    },
+-    {
+-        title: 'Prior Holdings',
+-        titleSmall: [ 'Prio', 'Holdings' ],
+-        url: 'https://prior.co.jp/discover/en',
+-        attributes:
+-        {
+-            role: [ 'Front developer', 'WebGL developer' ],
+-            at: 'Immersive Garden'
+-        },
+-        distinctions: [ 'awwwards', 'cssda', 'fwa' ],
+-        images:
+-        [
+-            'prior-1.ktx',
+-            'prior-2.ktx',
+-            'prior-3.ktx',
+-        ]
+-    },
+-    {
+-        title: 'Orano',
+-        titleSmall:  'Orano',
+-        url: 'https://www.orano.group/experience/innovation/en',
+-        attributes:
+-        {
+-            role: [ 'Front developer', 'WebGL developer' ],
+-            at: 'Immersive Garden'
+-        },
+-        distinctions: [ 'awwwards', 'cssda', 'fwa' ],
+-        images:
+-        [
+-            'orano-1.ktx',
+-            'orano-2.ktx',
+-            'orano-3.ktx',
+-        ]
+-    },
+-    {
+-        title: 'Citrix / Redbull',
+-        titleSmall: ['Citrix', 'Redbull'],
+-        url: 'https://thenewmobileworkforce.imm-g-prod.com',
+-        attributes:
+-        {
+-            role: [ 'WebGL developer' ],
+-            at: 'Immersive Garden',
+-            with: [ 'Damien Doussaud', 'Quentin Leclercq' ]
+-        },
+-        distinctions: [ 'awwwards', 'cssda', 'fwa' ],
+-        images:
+-        [
+-            'citrix-redbull-1.ktx',
+-            'citrix-redbull-2.ktx',
+-            'citrix-redbull-3.ktx',
+-        ]
+-    }
+-]
+\ No newline at end of file
++    "distinctions": [],
++    "images": [
++      "rika-project-3.svg"
++    ]
++  }
++]
 diff --git a/sources/data/social.js b/sources/data/social.js
-index 49464b2..b8a2b3e 100644
+index 49464b2..4a39c9c 100644
 --- a/sources/data/social.js
 +++ b/sources/data/social.js
-@@ -1,10 +1,6 @@
+@@ -1,10 +1,27 @@
  export default [
 -    { name: 'X', url: 'https://x.com/bruno_simon', align: 'right' },
 -    { name: 'Bluesky', url: 'https://bsky.app/profile/bruno-simon.bsky.social', align: 'right' },
@@ -1139,18 +1300,38 @@ index 49464b2..b8a2b3e 100644
 -    { name: 'GitHub', url: 'https://github.com/brunosimon', align: 'right' },
 -    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/simonbruno77/', align: 'left' },
 -    { name: 'Discord', modal: 'discord', align: 'left' },
--]
++  {
++    "name": "认识水水",
++    "url": "../about/",
++    "align": "right"
++  },
++  {
++    "name": "我的抖音",
++    "url": "https://v.douyin.com/0zft5Ls1Bcs/",
++    "align": "right"
++  },
++  {
++    "name": "我的小红书",
++    "url": "https://xhslink.cn/o/8XtYPcQDwvC",
++    "align": "right"
++  },
++  {
++    "name": "我的代码仓库",
++    "url": "https://github.com/rikahe0303-bot",
++    "align": "left"
++  },
++  {
++    "name": "审美外挂",
++    "url": "https://rikahe0303-bot.github.io/aesthetic-upgrade/",
++    "align": "left"
++  }
+ ]
 \ No newline at end of file
-+ {name: '我的代码仓库', url: 'https://github.com/rikahe0303-bot', align: 'right'},
-+ {name: '认识水水', url: '../about/', align: 'right'},
-+ {name: '审美外挂', url: 'https://github.com/rikahe0303-bot/aesthetic-upgrade', align: 'right'},
-+ {name: '原版开源工程', url: 'https://github.com/brunosimon/folio-2025', align: 'left'}
-+]
 diff --git a/sources/index.html b/sources/index.html
-index fc394d3..68db731 100644
+index fc394d3..b2dbbf4 100644
 --- a/sources/index.html
 +++ b/sources/index.html
-@@ -1,26 +1,26 @@
+@@ -1,27 +1,27 @@
  <!DOCTYPE html>
 -<html lang="en">
 +<html lang="zh-CN">
@@ -1165,27 +1346,32 @@ index fc394d3..68db731 100644
  
 -    <meta itemprop="name" content="Bruno Simon">
 -    <meta itemprop="description" content="Bruno Simon's creative portfolio">
+-    <meta itemprop="image" content="https://bruno-simon.com/social/share-image.png?cb=a">
 +    <meta itemprop="name" content="Rika · 何丽江">
 +    <meta itemprop="description" content="Rika 的可玩作品集 · 基于 Bruno Simon MIT 开源工程改编">
-     <meta itemprop="image" content="https://bruno-simon.com/social/share-image.png?cb=a">
++    <meta itemprop="image" content="https://rikahe0303-bot.github.io/rika-personal-site/favicon.svg">
  
      <meta name="twitter:card" content="summary_large_image">
 -    <meta name="twitter:title" content="Bruno Simon">
 -    <meta name="twitter:description" content="Bruno Simon's creative portfolio">
+-    <meta name="twitter:image" content="https://bruno-simon.com/social/share-image.png?cb=a">
 +    <meta name="twitter:title" content="Rika · 何丽江">
 +    <meta name="twitter:description" content="Rika 的可玩作品集 · 基于 Bruno Simon MIT 开源工程改编">
-     <meta name="twitter:image" content="https://bruno-simon.com/social/share-image.png?cb=a">
++    <meta name="twitter:image" content="https://rikahe0303-bot.github.io/rika-personal-site/favicon.svg">
  
      <meta property="og:site_name" content="Three.js Journey">
      <meta property="og:type" content="website">
-     <meta property="og:url" content="https://bruno-simon.com/">
+-    <meta property="og:url" content="https://bruno-simon.com/">
 -    <meta property="og:title" content="Bruno Simon">
 -    <meta property="og:description" content="Bruno Simon's creative portfolio">
+-    <meta property="og:image" content="https://bruno-simon.com/social/share-image.png?cb=a">
++    <meta property="og:url" content="https://rikahe0303-bot.github.io/rika-personal-site/">
 +    <meta property="og:title" content="Rika · 何丽江">
 +    <meta property="og:description" content="Rika 的可玩作品集 · 基于 Bruno Simon MIT 开源工程改编">
-     <meta property="og:image" content="https://bruno-simon.com/social/share-image.png?cb=a">
++    <meta property="og:image" content="https://rikahe0303-bot.github.io/rika-personal-site/favicon.svg">
  
      <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 @@ -33,7 +33,7 @@
      <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg" loading="lazy" />
      <link rel="shortcut icon" href="/favicons/favicon.ico" />
@@ -1212,7 +1398,7 @@ index fc394d3..68db731 100644
 -<body>
 +    
 +<style>body,input,button,textarea{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif!important} .title,.name,.text,.description,.label,.button{font-family:inherit!important;letter-spacing:normal!important} .tooltip{max-width:280px} </style></head>
-+<body><nav style="position:fixed;z-index:9999;top:16px;left:16px;background:#fffef0ed;border-radius:16px;padding:12px 18px;font:16px system-ui;color:#302b25"><b>水水的世界</b> · <a href="../about/">认识我</a> · <a href="https://github.com/rikahe0303-bot/rika-creative-skills">我的技能</a> · <a href="../about/">个人主页</a><br><small>场景引擎与原作示例：Bruno Simon · MIT</small></nav>
++<body><nav style="position:fixed;z-index:9999;top:16px;left:16px;background:#fffef0ed;border-radius:16px;padding:12px 18px;font:16px system-ui;color:#302b25"><b>水水的世界</b> · <a href="../about/">认识我</a> · <a href="https://github.com/rikahe0303-bot/rika-creative-skills">我的技能</a> · <a href="../about/">个人主页</a><br><small>三维引擎鸣谢：Bruno Simon · MIT</small></nav>
  
      <div class="js-fonts-loader fonts-loader">
          <div class="font nunito" data-font="400 20px Nunito"> </div>
@@ -1248,7 +1434,7 @@ index fc394d3..68db731 100644
 +                                <div class="title">Rika 的创作世界</div>
 +                                <p class="text">欢迎来到我的世界</p>
 +                                <p class="text">我是 <strong>何丽江 Rika</strong>，也叫水水，专注<strong>内容策划、IP 运营与 AI 创作</strong>。</p>
-+                                <p class="text">开着小车探索我的世界。驾驶、跳跃、碰撞，慢慢发现不同区域。场景与交互基于 Bruno Simon 的 MIT 开源作品改编，原作项目与制作说明保留作者署名，不作为我的原创作品。</p>
++                                <p class="text">开着小车认识我。作品展区是我的创作工具，实验室里放着我的网页小实验，经历长廊记录我做过的事。场景与驾驶引擎采用 MIT 开源工程改编。</p>
 +                                <p class="text">按方向键驾驶 · 空格跳跃 · Shift 加速 · Enter 互动</p>
                              </div>
                          </div>
@@ -1726,81 +1912,67 @@ index fc394d3..68db731 100644
                                      <button class="submit has-icon">
                                          <svg width="39" height="38" viewBox="0 0 39 38" fill="none" xmlns="http://www.w3.org/2000/svg">
                                              <path d="M10.984 26.0434C11.087 26.0016 11.1916 25.9584 11.2975 25.914C12.9298 25.2289 14.998 24.1857 16.3708 22.8128C16.8477 22.3359 17.1994 21.573 17.4799 20.7863C17.7749 19.9587 18.0444 18.9447 18.2905 17.831C18.7834 15.6008 19.2022 12.8805 19.541 10.26C19.5427 10.2476 19.5443 10.2352 19.5459 10.2228C19.8659 12.7209 20.2775 15.3149 20.7957 17.4944C21.063 18.6186 21.3637 19.6547 21.7037 20.5201C22.0343 21.3616 22.4398 22.1422 22.963 22.6655C24.5715 24.2739 26.4382 25.3527 27.8827 26.0268C27.9024 26.036 27.922 26.0452 27.9416 26.0542C27.8074 26.1139 27.6701 26.1761 27.5304 26.2406C26.0017 26.9468 24.0681 27.9906 22.8116 29.2618C21.4879 30.6008 20.4455 32.6674 19.7513 34.3012C19.698 34.4266 19.6465 34.5502 19.5967 34.6716C19.5466 34.5489 19.4948 34.424 19.4411 34.2972C18.7484 32.6615 17.7049 30.5918 16.3708 29.2577C15.0363 27.9233 12.966 26.8799 11.3298 26.1873C11.2129 26.1378 11.0975 26.0899 10.984 26.0434Z" stroke="#FFCECA" stroke-width="2"/>
-@@ -681,51 +673,51 @@
+@@ -681,52 +673,13 @@
                          <!-- Behind the scene -->
                          <div class="js-content content behindTheScene-content">
                              <div class="content-inner">
 -                                <div class="title">Behind the scene</div>
-+                                <div class="title">幕后制作</div>
-                                 <p class="text">
+-                                <p class="text">
 -                                    Thank you for visiting my portfolio!
 -                                    <br />If you are curious about the stack and how I built this project, here’s everything you need to know.
-+                                    谢谢你来探索这个作品集
-+                                    <br />这里介绍原作者制作这个三维世界所用的工具与技术
-                                 </p>
-                                 
-                                 <h2 class="title">Three.js</h2>
-                                 <p class="text">
+-                                </p>
+-                                
+-                                <h2 class="title">Three.js</h2>
+-                                <p class="text">
 -                                    <a href="https://threejs.org" target="_blank" rel="noreferrer">Three.js</a> is the library I’m using to render this 3D world.
 -                                    <br />It was created by <strong>mr.doob</strong> (<a href="https://x.com/mrdoob" target="_blank" rel="noreferrer">X</a>, <a href="http://github.com/mrdoob" target="_blank" rel="noreferrer">GitHub</a>), followed by hundreds of awesome developers, one of which being Sunag (<a href="https://x.com/sea3dformat" target="_blank" rel="noreferrer">X</a>, <a href="https://github.com/sunag" target="_blank" rel="noreferrer">GitHub</a>) who added <a href="https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language" target="_blank" rel="noreferrer">TSL</a>, enabling the use of both WebGL and WebGPU, making this portfolio possible.
-+                                    <a href="https://threejs.org" target="_blank" rel="noreferrer">Three.js</a> 是用来绘制这个三维世界的图形库
-+                                    <br />它的最初创作者是 <strong>mr.doob</strong> (<a href="https://x.com/mrdoob" target="_blank" rel="noreferrer">X</a>, <a href="http://github.com/mrdoob" target="_blank" rel="noreferrer">代码仓库</a>）以及数百位开发者共同维护 其中包括 Sunag（<a href="https://x.com/sea3dformat" target="_blank" rel="noreferrer">X</a>, <a href="https://github.com/sunag" target="_blank" rel="noreferrer">代码仓库</a>）他加入了 <a href="https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language" target="_blank" rel="noreferrer">TSL</a>让世界可以同时使用 WebGL 与 WebGPU 渲染
-                                 </p>
-                                 
+-                                </p>
+-                                
 -                                <h2 class="title">Three.js Journey</h2>
-+                                <h2 class="title">三维网页开发课程</h2>
-                                 <p class="text">
+-                                <p class="text">
 -                                    If you want to learn Three.js, I got you covered with this <a href="https://threejs-journey.com" target="_blank" rel="noreferrer">huge course</a>.
 -                                    <br />It contains everything you need to start building awesome stuff with Three.js (and much more).
-+                                    想学习三维网页开发 可以了解原作者的 <a href="https://threejs-journey.com" target="_blank" rel="noreferrer">系统课程</a>.
-+                                    <br />课程介绍使用三维图形库制作互动网页的方法
-                                 </p>
-                                 
+-                                </p>
+-                                
 -                                <h2 class="title">Devlogs</h2>
-+                                <h2 class="title">开发记录</h2>
-                                 <p class="text">
+-                                <p class="text">
 -                                    I’ve been making devlogs since the very start of this portfolio and you can find them all on my <a href="https://www.youtube.com/playlist?list=PL5nApUt6Z8sTZxEsEMd8x89OCKCAAfNL0" target="_blank" rel="noreferrer">Youtube channel</a>.
-+                                    原作者记录了这个世界的制作过程 可以在他的 <a href="https://www.youtube.com/playlist?list=PL5nApUt6Z8sTZxEsEMd8x89OCKCAAfNL0" target="_blank" rel="noreferrer">视频频道查看</a>.
-                                 </p>
-                                 
+-                                </p>
+-                                
 -                                <h2 class="title">Source code</h2>
-+                                <h2 class="title">开源代码</h2>
-                                 <p class="text">
+-                                <p class="text">
 -                                    The code is available on <a href="https://github.com/brunosimon/folio-2025" target="_blank" rel="noreferrer">GitHub</a> under <a href="https://choosealicense.com/licenses/mit/" target="_blank" rel="noreferrer">MIT license</a>. Even the Blender files are there, so have fun!
 -                                    <br />For security reasons, I’m not sharing the server code, but the portfolio works without it.
-+                                    源代码托管在 <a href="https://github.com/brunosimon/folio-2025" target="_blank" rel="noreferrer">代码仓库</a> 采用 <a href="https://choosealicense.com/licenses/mit/" target="_blank" rel="noreferrer">MIT 开源许可证</a>发布 也提供三维建模源文件 欢迎探索
-+                                    <br />原作者没有公开服务器代码 这个改编版本可以单机游玩
-                                 </p>
-                                 
+-                                </p>
+-                                
 -                                <h2 class="title">Musics</h2>
-+                                <h2 class="title">音乐</h2>
-                                 <p class="text">
+-                                <p class="text">
 -                                    The music you hear was made especially for this portfolio by the awesome Kounine (<a href="https://linktr.ee/Kounine" target="_blank" rel="noreferrer">Linktree</a>).
 -                                    <br />They are now under <a href="https://choosealicense.com/licenses/cc0-1.0/" target="_blank" rel="noreferrer">CC0 license</a>, meaning you can do whatever you want with them!
 -                                    <br />Download them <a href="https://github.com/brunosimon/folio-2025/tree/main/static/sounds/musics" target="_blank" rel="noreferrer">here</a>.
-+                                    原站配乐由音乐人 Kounine 创作（<a href="https://linktr.ee/Kounine" target="_blank" rel="noreferrer">音乐人主页</a>).
-+                                    <br />这些音乐采用 <a href="https://choosealicense.com/licenses/cc0-1.0/" target="_blank" rel="noreferrer">CC0 许可</a>可以按许可自由使用
-+                                    <br />下载音乐 <a href="https://github.com/brunosimon/folio-2025/tree/main/static/sounds/musics" target="_blank" rel="noreferrer">点击这里</a>.
-                                 </p>
- 
+-                                </p>
+-
 -                                <h2 class="title">Some more links</h2>
-+                                <h2 class="title">其他工具</h2>
-                                 <ul class="text">
+-                                <ul class="text">
 -                                    <li>Physics library ⇒ <a href="https://rapier.rs" target="_blank" rel="noreferrer">Rapier</a></li>
 -                                    <li>Audio library ⇒ <a href="https://howlerjs.com" target="_blank" rel="noreferrer">Howler.js</a></li>
 -                                    <li>Fonts ⇒ <a href="https://fonts.google.com/specimen/Amatic+SC" target="_blank" rel="noreferrer">Amatic SC</a> & <a href="https://fonts.google.com/specimen/Nunito?query=Nunito" target="_blank" rel="noreferrer">Nunito</a></li>
-+                                    <li>物理引擎 → <a href="https://rapier.rs" target="_blank" rel="noreferrer">Rapier</a></li>
-+                                    <li>音频工具 → <a href="https://howlerjs.com" target="_blank" rel="noreferrer">Howler.js</a></li>
-+                                    <li>原版字体 → <a href="https://fonts.google.com/specimen/Amatic+SC" target="_blank" rel="noreferrer">Amatic SC</a> & <a href="https://fonts.google.com/specimen/Nunito?query=Nunito" target="_blank" rel="noreferrer">Nunito</a></li>
-                                 </ul>
- 
-                                 <p class="text text-faded text-align-right">
+-                                </ul>
+-
+-                                <p class="text text-faded text-align-right">
 -                                    — Bruno
-+                                    — 原作者 布鲁诺·西蒙
-                                 </p>
+-                                </p>
++<div class="title">水水的创作手记</div>
++<p class="text">你好 我是何丽江 也可以叫我水水<br/>云南出发 在西安生活 做内容策划 IP 运营与 AI 创作</p>
++<h2 class="title">走过的路</h2><p class="text">有自营茶饮与酒吧的经历 接触门店筹建 品牌呈现 线上运营与客户维护<br/>也做过行政与事务统筹 习惯把沟通 流程和细节接起来</p>
++<h2 class="title">现在在做</h2><p class="text">整理选题与脚本 把想法拆成能拍的分镜<br/>用 AI 协作制作影像 网页与创作工具 在实际项目中持续学习</p>
++<h2 class="title">我的作品与工具</h2><ul class="text"><li><a href="https://rikahe0303-bot.github.io/rika-personal-site/rika-director/" target="_blank" rel="noreferrer">Rika 创作导演</a></li><li><a href="https://rikahe0303-bot.github.io/aesthetic-upgrade/" target="_blank" rel="noreferrer">审美外挂</a></li><li><a href="https://github.com/rikahe0303-bot/rika-creative-skills" target="_blank" rel="noreferrer">我的创作技能库</a></li><li><a href="https://rikahe0303-bot.github.io/mg-styles-15/?lang=zh" target="_blank" rel="noreferrer">十五种 MG 风格</a></li></ul><h2 class="title">生活里的我</h2><p class="text">喜欢旅行 户外 游戏 和小小的手作<br/>也喜欢遛胖虎 玩拼豆 记录生活里的画面</p>
++<h2 class="title">联系我</h2><p class="text"><a href="../about/">我的个人说明书</a> · <a href="https://v.douyin.com/0zft5Ls1Bcs/" target="_blank" rel="noreferrer">抖音</a> · <a href="https://xhslink.cn/o/8XtYPcQDwvC" target="_blank" rel="noreferrer">小红书</a></p>
++<h2 class="title">开源鸣谢</h2><p class="text text-faded">小车引擎与三维场景基于 <a href="https://github.com/brunosimon/folio-2025" target="_blank" rel="noreferrer">Bruno Simon 的 MIT 开源工程</a> 改编<br/>这里展示的个人介绍 项目内容与链接属于何丽江的创作实践 不沿用原作者的履历或获奖信息</p>
                              </div>
                          </div>
-@@ -751,16 +743,16 @@
+ 
+@@ -751,16 +704,16 @@
                          </button>
  
                          <div class="your-time">
@@ -1820,7 +1992,7 @@ index fc394d3..68db731 100644
                          </p>
  
                          <div class="horizontal-group">
-@@ -781,9 +773,9 @@
+@@ -781,9 +734,9 @@
                                          <div class="js-flag-remove remove">
                                              <img src="ui/remove.svg" loading="lazy">
                                          </div>
@@ -1832,7 +2004,7 @@ index fc394d3..68db731 100644
                                          </div>
                                          <div class="choices">
                                              <div class="js-scroller scroller">
-@@ -794,19 +786,19 @@
+@@ -794,19 +747,19 @@
                                  </div>
                                  <input class="js-input js-main-focus input-text" type="text" placeholder="---" maxlength="3" />
                                  <button class="submit has-text">
@@ -1855,7 +2027,7 @@ index fc394d3..68db731 100644
                              </button>
  
                          </div>
-@@ -830,26 +822,26 @@
+@@ -830,26 +783,26 @@
                              <div class="item">
                                  <div class="title-container">
                                      <div class="line left"></div>
@@ -1864,10 +2036,11 @@ index fc394d3..68db731 100644
                                      <div class="line right"></div>
                                  </div>
 -                                <p>Come hang out with the community<span class="optional">, show us your projects and ask us anything</span>.</p>
-+                                <p>欢迎来社区交流<span class="optional">展示作品或提出问题</span>.</p>
++                                <p>欢迎来社区交流<span class="optional">一起交流创作与日常</span>.</p>
                                  <div class="button-container">
-                                     <a href="https://discord.com/channels/769928116701233152/1445064878384480288" target="_blank" rel="noreferrer" class="button">
+-                                    <a href="https://discord.com/channels/769928116701233152/1445064878384480288" target="_blank" rel="noreferrer" class="button">
 -                                        Join server
++                                    <a href="https://github.com/rikahe0303-bot" target="_blank" rel="noreferrer" class="button">
 +                                        加入社区
                                      </a>
                                  </div>
@@ -1880,10 +2053,11 @@ index fc394d3..68db731 100644
                                      <div class="line right"></div>
                                  </div>
 -                                <p>Contact me directly.<span class="optional"><br />I have to warn you, I try to answer everyone, but it might take a while.</span></p>
-+                                <p>联系原作者<span class="optional"><br />原作者会尽量回复 消息可能需要等待</span></p>
++                                <p>认识水水<span class="optional"><br />内容创作与日常分享 欢迎来打个招呼</span></p>
                                  <div class="button-container">
-                                     <a href="https://discord.com/users/202907325722263553" target="_blank" rel="noreferrer" class="button">
+-                                    <a href="https://discord.com/users/202907325722263553" target="_blank" rel="noreferrer" class="button">
 -                                        Start chating
++                                    <a href="https://rikahe0303-bot.github.io/rika-personal-site/about/" target="_blank" rel="noreferrer" class="button">
 +                                        开始交流
                                      </a>
                                  </div>

@@ -22,10 +22,12 @@ export function chineseTexture(lines, width = 2048, height = 512) {
 }
 
 export const careerLabels = {
-    careerFreelancerTexture: ['原作经历 · 自由职业开发者'],
-    careerHeticTexture: ['原作经历 · 数字创意学院'],
-    careerImmersiveGardenTexture: ['原作经历 · 沉浸式创意工作室'],
-    careerIRLTeacherTexture: ['原作经历 · 线下教学'],
-    careerOnlineTeacherTexture: ['原作经历 · 在线教学'],
-    careerUzikTexture: ['原作经历 · 优兹克创意机构']
+    timeMachineScreenFolioTexture: ['认识水水', '内容策划与 AI 创作'],
+    timeMachineScreenMGSTexture: ['生活中的我', '旅行 户外 游戏 手作'],
+    careerFreelancerTexture: ['AI 影像与剪辑', '图像创作 字幕 节奏与声音'],
+    careerHeticTexture: ['持续学习与实践', '把学到的方法用进自己的项目'],
+    careerImmersiveGardenTexture: ['内容策划与 IP', '账号定位 选题 文案与运营'],
+    careerIRLTeacherTexture: ['行政与事务统筹', '沟通 采购 流程与细节跟进'],
+    careerOnlineTeacherTexture: ['网页与创作工具', '个人网站 技能库与互动实验'],
+    careerUzikTexture: ['茶饮与酒吧经营', '门店筹建 品牌呈现与客户维护']
 }
