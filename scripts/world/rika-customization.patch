@@ -1398,7 +1398,7 @@ index fc394d3..b2dbbf4 100644
 -<body>
 +    
 +<style>body,input,button,textarea{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif!important} .title,.name,.text,.description,.label,.button{font-family:inherit!important;letter-spacing:normal!important} .tooltip{max-width:280px} </style></head>
-+<body><nav style="position:fixed;z-index:9999;top:16px;left:16px;background:#fffef0ed;border-radius:16px;padding:12px 18px;font:16px system-ui;color:#302b25"><b>水水的世界</b> · <a href="../about/">认识我</a> · <a href="https://github.com/rikahe0303-bot/rika-creative-skills">我的技能</a> · <a href="../about/">个人主页</a><br><small>三维引擎鸣谢：Bruno Simon · MIT</small></nav>
++<body><nav style="position:fixed;z-index:9999;top:16px;left:16px;background:#fffef0ed;border-radius:16px;padding:12px 18px;font:16px system-ui;color:#302b25"><b>水水的世界</b> · <a href="../about/">认识我</a> · <a href="https://github.com/rikahe0303-bot/rika-creative-skills">我的技能</a> · <a href="../about/">个人主页</a> · <a href="../about/#snow-diary" target="_top">堆雪人</a><br><small>三维引擎鸣谢：Bruno Simon · MIT</small></nav>
  
      <div class="js-fonts-loader fonts-loader">
          <div class="font nunito" data-font="400 20px Nunito"> </div>
