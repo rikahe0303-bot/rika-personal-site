@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import snowEntry from "./snow-entry.module.css";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Menu, Minus, Plus, X } from "lucide-react";
 
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${path}`;
@@ -134,7 +135,22 @@ export default function PersonalSite({ page }: { page: "skills" | "about" }) {
         <div className="interests-grid"><div className="interest-list">{interests.map((item, index) => <div className={interest === index ? "interest-item active" : "interest-item"} key={item.title}><button aria-expanded={interest === index} aria-controls={`interest-detail-${index}`} onClick={() => setInterest(index)}><span className="interest-number">0{index + 1}</span><span className="interest-title">{item.title}<small>{item.english}</small></span><span className="interest-toggle">{interest === index ? <Minus size={19}/> : <Plus size={19}/>}</span></button><div className="interest-description" id={`interest-detail-${index}`} hidden={interest !== index}><p>{item.text}</p><div>{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div></div>)}</div><figure className="interest-photo"><img key={featured.image} src={asset(`/photos/${featured.image}`)} alt={featured.caption} loading="lazy" width="1080" height="1440"/><figcaption><span>{interests[interest].english}</span><span>0{interest + 1} / 04</span></figcaption></figure></div>
       </div></section>
       <section className="quote-section" aria-label="写给自己的话"><img src={asset("/photos/image3.jpeg")} alt="山顶暮色与晚霞" loading="lazy" width="1080" height="1440"/><div className="quote-shade"/><div className="quote-content"><Emblem/><span className="eyebrow">A NOTE TO MYSELF</span><blockquote>生活给了我多少积雪，<br/>我就能遇到多少个<span>春天。</span></blockquote><p>— 写在我的个人说明书里</p></div></section>
-      <section className="journal section wrap" id="journal"><div className="section-kicker"><span>03 / MOMENTS OF LIFE</span><span>把喜欢的瞬间留下</span></div><div className="journal-heading"><h2>日常，<em>也值得收藏。</em></h2><p>不必盛大。喜欢的，就是好风景。</p></div><div className="journal-toolbar"><span>生活片段 / PERSONAL MOMENTS</span><div className="journal-filters" role="group" aria-label="筛选生活照片">{["全部", "在路上", "小日常"].map(type => <button className={filter === type ? "active" : ""} aria-pressed={filter === type} key={type} onClick={() => { setFilter(type); setShowAll(false); }}>{type}</button>)}</div></div>
+      <section className="journal section wrap" id="journal"><div className="section-kicker"><span>03 / MOMENTS OF LIFE</span><span>把喜欢的瞬间留下</span></div><div className="journal-heading"><h2>日常，<em>也值得收藏。</em></h2><p>不必盛大。喜欢的，就是好风景。</p></div>
+        <article id="snow-diary" className={snowEntry.entry} aria-labelledby="snow-diary-title">
+          <div className={snowEntry.note}>
+            <time dateTime="2026-12-08">2026.12.08</time>
+            <h3 id="snow-diary-title">雪人堆好了</h3>
+            <p>它们三个终于把雪人堆好了，我第一反应还是想发给你看。</p>
+            <p>以前这种没什么要紧、又很可爱的小事，我都发给你。<br/>今天发在了朋友圈。❄️</p>
+          </div>
+          <video className={snowEntry.video} controls playsInline muted preload="none"
+            width="650" height="158" poster={asset("/moments/snowman/poster.webp")}
+            aria-label="程序坞实录：小车停好，Hello Kitty、玉桂狗和库洛米一起堆雪人">
+            <source src={asset("/moments/snowman/dock-snowman.mp4")} type="video/mp4"/>
+            <a href={asset("/moments/snowman/dock-snowman.mp4")}>观看堆雪人短片</a>
+          </video>
+        </article>
+        <div className="journal-toolbar"><span>生活片段 / PERSONAL MOMENTS</span><div className="journal-filters" role="group" aria-label="筛选生活照片">{["全部", "在路上", "小日常"].map(type => <button className={filter === type ? "active" : ""} aria-pressed={filter === type} key={type} onClick={() => { setFilter(type); setShowAll(false); }}>{type}</button>)}</div></div>
         <div className="journal-grid">{visible.map(item => <button key={item.image} className="journal-card" onClick={event => openPhoto(item.index, event.currentTarget)} aria-label={`放大照片：${item.title}`}><div className={`journal-photo journal-photo-${item.index}`}><img src={asset(`/photos/${item.image}`)} alt={item.caption} loading="lazy" width="1080" height="1440"/><span className="photo-arrow"><ArrowUpRight size={20}/></span></div><div className="journal-meta"><span>{item.type}</span><span>0{item.index + 1}</span></div><h3>{item.title}</h3><span className="journal-english">{item.english}</span></button>)}</div>
         {filter === "全部" && <div className="journal-more"><button className="pill" onClick={() => setShowAll(!showAll)}>{showAll ? "收起生活片段" : "翻开更多日常"}{showAll ? <Minus size={15}/> : <Plus size={15}/>}</button><span>{String(visible.length).padStart(2, "0")} / {String(photographs.length).padStart(2, "0")} MOMENTS</span></div>}
       </section>
